@@ -1,45 +1,47 @@
-# Automatic Railway Crossing System (Verilog) 🚦
+# Automatic Railway Crossing System Using Verilog HDL
 
-A digital logic system designed to automate railway crossings, ensuring safety for trains, pedestrians, and vehicles using Finite State Machines (FSM).
+This project implements an automated railway crossing control system using Verilog HDL. The design integrates sensor-based detection, barrier actuation, and safety protocols to manage railway intersections efficiently.
 
-**Subject:** Digital Design Using Verilog HDL (22ECE24)
-**Status:** Completed
-**Tools Used:** Xilinx Vivado
+## Overview
 
-## 📜 Problem Statement
-To design a robust control system that ensures safe operation based on train detection, pedestrian movement, and emergency scenarios. The system automatically controls barriers, warning signals, and alerts to prevent accidents.
+Ensuring safety at railway crossings is a primary concern in transportation logistics, requiring reliable and automated control mechanisms. This project presents a Verilog HDL-based railway crossing controller, designed using a finite state machine (FSM). It autonomously manages barrier operations based on train movement while incorporating pedestrian and obstacle detection to prevent accidents. The system is designed to prioritize safety by locking states during critical train passage and enabling emergency alerts when hazards are detected.
 
-## ⚙️ Logic Design (Finite State Machine)
-The system is implemented as a Finite State Machine (FSM) with the following states:
+## System Components
 
-* **IDLE:** No train is present; the barrier is open.
-* **TRAIN_APPROACHING:** Sensor detects a train; warning signal activates.
-* **BARRIER_CLOSING:** Barrier moves to the closed position.
-* **TRAIN_PASSING:** Train is crossing; barrier remains locked.
-* **BARRIER_OPENING:** Train has left; barrier lifts.
-* **EMERGENCY:** Triggered if a pedestrian or obstacle is detected. The barrier remains closed, and an emergency alert sounds until hazards are cleared.
+* **Barrier Control:** Automated gate mechanism that closes upon train detection and opens only after the train has fully departed.
+* **Train Detection Sensors:** Input signals (`train_in` and `train_out`) that trigger the state transitions for the barrier logic.
+* **Safety & Hazard Sensors:** dedicated inputs for detecting pedestrians or obstacles on the tracks, which override normal operation to trigger emergency states.
 
-![FSM Diagram](FSM_Diagram.png)
+## Functionality
 
-## 📊 Simulation Results
-The design was verified using Xilinx Vivado. The waveform below demonstrates the system handling normal train passage as well as emergency interruptions (pedestrians/obstacles).
+The controller operates on a robust FSM logic sequence driven by real-time sensor inputs:
+1.  **Automated Sequence:** The system transitions from IDLE to APPROACHING when a train is detected, activating warning signals before closing the barrier.
+2.  **Emergency Override:** If a hazard is detected at any point, the system enters an EMERGENCY state, keeping the barrier closed and sounding an alarm until the track is cleared.
+3.  **Safe Restoration:** The barrier opens only when the train has cleared the crossing and no hazards are present.
 
-![Waveform Output](Simulation_Waveform.png)
+## State Diagram
 
-## 🛠 Hardware & Software Details
-* **Language:** Verilog HDL
-* **Logic:** Synchronous State Transitions, Combinational Output Logic
-* **Inputs:** `clk`, `reset`, `train_in`, `train_out`, `pedestrian_detected`, `obstacle_detected`
-* **Outputs:** `barrier`, `warning_signal`, `emergency_alert`
+Visual representation of the FSM controlling the railway crossing states.
 
-## 📂 File Structure
-* `train.v` - Main Verilog source code.
-* `train_tb.v` - Testbench for simulation.
-* `FSM_Diagram.png` - Visual representation of the state machine logic.
-* `Simulation_Waveform.png` - Output simulation results from Vivado.
+![FSM State Diagram](FSM_Diagram.png)
 
-## 👥 Team Members
-* **Neekshith**
-* Dhanya Rao
-* Allen Martin Dsouza
-* Kannika D Ambekallu
+## Simulation Result
+
+Simulation output verifying signal sequencing, barrier timing, and emergency response.
+
+![Simulation Output](Simulation_Waveform.png)
+
+## Requirements
+
+To simulate and test this Verilog HDL project, you will need:
+* A Verilog simulator such as Xilinx Vivado, ModelSim, or Icarus Verilog.
+* Optional: GTKWave for waveform visualization.
+* Basic understanding of digital logic and finite state machines (FSM).
+
+## Folder Structure
+
+* `train.v` — Verilog source file
+* `train_tb.v` — Testbench for simulation
+* `FSM_Diagram.png` — FSM state diagram
+* `Simulation_Waveform.png` — Simulation output screenshot
+* `README.md` — Documentation file
